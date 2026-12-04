@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://co1dik70cn105"]
+
+[ext_resource type="Script" uid="uid://ccixrwcvilj01" path="res://src/main/java/pokemon/core/GameManager.java" id="1_io0xr"]
+[ext_resource type="Script" uid="uid://bhxhxerstklgq" path="res://src/main/java/pokemon/core/Trainer.java" id="2_io0xr"]
+[ext_resource type="Script" uid="uid://dglq0dcbfs8ny" path="res://src/main/java/pokemon/core/resource/TrainerPokemonRoster.java" id="3_05p8n"]
+
+[sub_resource type="Resource" id="Resource_io0xr"]
+script = ExtResource("3_05p8n")
+poke_name = "Bulbasaur"
+lvl = 12
+moves = Array[String](["Amber", "Scratch"])
+metadata/_custom_type_script = "uid://dglq0dcbfs8ny"
+
+[node name="GameManagerGlobal" type="Node" unique_id=1321346306 node_paths=PackedStringArray("player_trainer")]
+script = ExtResource("1_io0xr")
+player_trainer = NodePath("Trainer")
+
+[node name="Trainer" type="Node" parent="." unique_id=333700221]
+script = ExtResource("2_io0xr")
+rosters = Array[ExtResource("3_05p8n")]([SubResource("Resource_io0xr")])
+metadata/_custom_type_script = "uid://bhxhxerstklgq"

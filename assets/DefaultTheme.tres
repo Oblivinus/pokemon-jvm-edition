@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://86o2tk21ud70"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ltok0"]
+content_margin_left = 2.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 0.0
+
+[resource]
+Label/font_sizes/font_size = 10
+Label/styles/normal = SubResource("StyleBoxEmpty_ltok0")

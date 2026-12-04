@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PokemonRes" format=3 uid="uid://b8086l4rlpl1w"]
+
+[ext_resource type="Texture2D" uid="uid://bte2hdu8gmqse" path="res://assets/battles/all_pokemon.png" id="1_r3d65"]
+[ext_resource type="Script" uid="uid://nmkiyjwh804j" path="res://src/main/java/pokemon/PokemonRes.java" id="2_r3d65"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y4r1"]
+atlas = ExtResource("1_r3d65")
+region = Rect2(401, 111, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rocjw"]
+atlas = ExtResource("1_r3d65")
+region = Rect2(401, 46, 64, 64)
+
+[resource]
+script = ExtResource("2_r3d65")
+back_sprite = SubResource("AtlasTexture_2y4r1")
+front_sprite = SubResource("AtlasTexture_rocjw")
+pokemon_name = "Charmender"
+base_hp = 39
+base_atk = 52
+base_def = 43
+base_spd = 65
+type1 = 1
+metadata/_custom_type_script = "uid://nmkiyjwh804j"

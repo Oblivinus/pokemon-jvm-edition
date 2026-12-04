@@ -1,0 +1,29 @@
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+exports/
+bin/
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+.env
+
+# Ignore Gradle project-specific cache directory
+.gradle
+.gradle/
+
+# Ignore Gradle build output directory
+build/
+.idea/
+
+graal/godot-kotlin-graal-jni-config.json
+
+*.log
+
+# Provided by the Godot-JVM release and the Gradle build
+addons/jvm/
+jvm/
+/.gradle
+/build

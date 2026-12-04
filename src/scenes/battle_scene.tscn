@@ -1,0 +1,349 @@
+[gd_scene format=3 uid="uid://b7c14icgnuuj2"]
+
+[ext_resource type="Script" uid="uid://ql5u4nvbesha" path="res://src/main/java/pokemon/battle/BattleField.java" id="1_1j357"]
+[ext_resource type="Script" uid="uid://dup4p884xe4ip" path="res://src/main/java/pokemon/battle/BattleControl.java" id="2_ikpsp"]
+[ext_resource type="Texture2D" uid="uid://cu1rdeib4v1xv" path="res://assets/battles/grass_battle_bg.png" id="3_1j357"]
+[ext_resource type="Texture2D" uid="uid://betxi3akpjer0" path="res://assets/battles/battle_ui.png" id="4_ikpsp"]
+[ext_resource type="Theme" uid="uid://86o2tk21ud70" path="res://assets/DefaultTheme.tres" id="5_doawy"]
+[ext_resource type="Texture2D" uid="uid://n1ls7eldngnt" path="res://assets/battles/battle_bar.png" id="6_wjrsu"]
+
+[sub_resource type="Shader" id="Shader_sug8f"]
+code = "shader_type canvas_item;
+
+// Same numbers as your AtlasTexture region
+uniform vec2 region_pos = vec2(0.0, 12.0);
+uniform vec2 region_size = vec2(9.0, 3.0);
+
+varying vec2 local_px;
+
+void vertex() {
+	local_px = VERTEX; // position in the node's own pixel space
+}
+
+void fragment() {
+	vec2 atlas_size = vec2(textureSize(TEXTURE, 0));
+
+	// repeat every region_size pixels, so tiles keep native size
+	vec2 p = mod(local_px, region_size);
+
+	// keep the sample inside the region so neighbors don't bleed in
+	p = clamp(p, vec2(0.01), region_size - vec2(0.01));
+
+	COLOR = texture(TEXTURE, (region_pos + p) / atlas_size) * COLOR;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rdajx"]
+shader = SubResource("Shader_sug8f")
+shader_parameter/region_pos = Vector2(0, 12)
+shader_parameter/region_size = Vector2(9, 3)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kvrig"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("4_ikpsp")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(5, 6, 38, 36)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2nuo8"]
+load_path = "res://.godot/imported/battle_ui.png-cac1a843295e1ca52438656c76d64c16.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xky0s"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = SubResource("CompressedTexture2D_2nuo8")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(8, 56, 32, 33)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ke6u1"]
+texture = ExtResource("4_ikpsp")
+region_rect = Rect2(48, 68, 6, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sug8f"]
+texture = ExtResource("4_ikpsp")
+region_rect = Rect2(160, 4, 103, 37)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tgqty"]
+texture = ExtResource("6_wjrsu")
+region_rect = Rect2(0, 12, 48, 3)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rdajx"]
+texture = ExtResource("6_wjrsu")
+region_rect = Rect2(0, 0, 48, 3)
+
+[sub_resource type="Theme" id="Theme_wlp8n"]
+ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 0)
+ProgressBar/font_sizes/font_size = 1
+ProgressBar/styles/background = SubResource("StyleBoxTexture_tgqty")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_rdajx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4aqgx"]
+texture = ExtResource("4_ikpsp")
+region_rect = Rect2(48, 11, 100, 29)
+
+[node name="BattleField" type="Node" unique_id=1893452939 node_paths=PackedStringArray("control")]
+script = ExtResource("1_1j357")
+control = NodePath("BattleControl")
+
+[node name="BattleControl" type="Control" parent="." unique_id=1144713757 node_paths=PackedStringArray("base_friendly_panel", "base_opponent_panel", "selection_arrow")]
+material = SubResource("ShaderMaterial_rdajx")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ikpsp")
+base_friendly_panel = NodePath("Friendly")
+base_opponent_panel = NodePath("Opponent")
+selection_arrow = NodePath("Option/Arrow")
+arrow_valid_pos = Dictionary[String, Vector2]({
+"BAG": Vector2(52, 11),
+"FIGHT": Vector2(8, 11),
+"POKEMON": Vector2(8, 28),
+"RUN": Vector2(52, 28)
+})
+
+[node name="BG" type="TextureRect" parent="BattleControl" unique_id=578732916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_1j357")
+
+[node name="Dialog" type="Panel" parent="BattleControl" unique_id=944055938]
+z_index = 10
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_kvrig")
+
+[node name="Label" type="Label" parent="BattleControl/Dialog" unique_id=544430183]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = -100.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_doawy")
+theme_override_font_sizes/font_size = 10
+text = "What will 
+LongestPokemonName do?
+"
+vertical_alignment = 1
+
+[node name="Option" type="Panel" parent="BattleControl" unique_id=219895492]
+z_index = 10
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xky0s")
+
+[node name="Fight" type="Label" parent="BattleControl/Option" unique_id=1794144905]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 12.0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "FIGHT"
+
+[node name="Pokemon" type="Label" parent="BattleControl/Option" unique_id=1029539983]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 30.0
+offset_right = 50.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "POKeMON"
+
+[node name="Bag" type="Label" parent="BattleControl/Option" unique_id=255193595]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 12.0
+offset_right = 74.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "BAG"
+
+[node name="Run" type="Label" parent="BattleControl/Option" unique_id=1851717280]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 30.0
+offset_right = 74.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "RUN"
+
+[node name="Arrow" type="Panel" parent="BattleControl/Option" unique_id=655501858]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 11.0
+offset_right = 14.0
+offset_bottom = 21.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ke6u1")
+
+[node name="Friendly" type="Panel" parent="BattleControl" unique_id=1781873615]
+z_index = 3
+layout_mode = 0
+offset_left = 136.0
+offset_top = 72.0
+offset_right = 237.0
+offset_bottom = 109.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sug8f")
+
+[node name="ProgressBar" type="ProgressBar" parent="BattleControl/Friendly" unique_id=1845179673]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -1.5
+offset_right = -7.8206177
+offset_bottom = 1.5
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_wlp8n")
+step = 2.0
+show_percentage = false
+
+[node name="Name" type="Label" parent="BattleControl/Friendly" unique_id=241678562]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.149
+anchor_right = 0.15
+anchor_bottom = 0.149
+offset_left = -1.250001
+offset_top = -0.68662214
+offset_right = 51.75
+offset_bottom = 10.313377
+theme_override_colors/font_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+theme_override_font_sizes/font_size = 10
+text = "PokemonName"
+
+[node name="Lvl" type="Label" parent="BattleControl/Friendly" unique_id=598504273]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.149
+anchor_right = 0.15
+anchor_bottom = 0.149
+offset_left = 57.745415
+offset_top = -2.3534694
+offset_right = 79.74543
+offset_bottom = 8.646526
+theme_override_colors/font_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+theme_override_colors/font_shadow_color = Color(0.84705883, 0.8156863, 0.6901961, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 10
+text = "lv100"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BattleControl/Friendly" unique_id=415333265]
+position = Vector2(-79, 18)
+region_rect = Rect2(401, 111, 64, 64)
+
+[node name="Opponent" type="Panel" parent="BattleControl" unique_id=820694440]
+z_index = 2
+layout_mode = 0
+offset_left = 8.0
+offset_top = 11.0
+offset_right = 108.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4aqgx")
+
+[node name="ProgressBar" type="ProgressBar" parent="BattleControl/Opponent" unique_id=2099091808]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -61.0
+offset_top = 2.5
+offset_right = -13.0
+offset_bottom = 5.5
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_wlp8n")
+step = 2.0
+value = 98.0
+
+[node name="Name" type="Label" parent="BattleControl/Opponent" unique_id=2116272778]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.149
+anchor_right = 0.15
+anchor_bottom = 0.149
+offset_left = -8.899987
+offset_top = -0.29093122
+offset_right = 44.100014
+offset_bottom = 10.709069
+theme_override_colors/font_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+theme_override_font_sizes/font_size = 10
+text = "PokemonName"
+
+[node name="Lvl" type="Label" parent="BattleControl/Opponent" unique_id=2115858312]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.149
+anchor_right = 0.15
+anchor_bottom = 0.149
+offset_left = 51.745422
+offset_top = -2.3534656
+offset_right = 73.74542
+offset_bottom = 8.646535
+theme_override_colors/font_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+theme_override_colors/font_shadow_color = Color(0.84705883, 0.8156863, 0.6901961, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 10
+text = "lv100"
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BattleControl/Opponent" unique_id=1326900306]
+position = Vector2(169.37263, 31.338165)
+region_rect = Rect2(1831, 1531, 64, 64)

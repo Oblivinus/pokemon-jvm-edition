@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b764vqflk1y7f"]
+
+[ext_resource type="Script" uid="uid://0bspk7aw0mp5" path="res://src/main/java/pokemon/trainer/Trainer.java" id="1_i84k5"]
+[ext_resource type="Script" uid="uid://dvxuc846oopyq" path="res://src/main/java/pokemon/trainer/TrainerPokemonRoster.java" id="2_24th6"]
+
+[sub_resource type="Resource" id="Resource_enxo3"]
+script = ExtResource("2_24th6")
+poke_name = "Charmender"
+lvl = 15
+metadata/_custom_type_script = "uid://dvxuc846oopyq"
+
+[node name="TrainerGlobal" type="Node" unique_id=128959659]
+script = ExtResource("1_i84k5")
+rosters = Array[ExtResource("2_24th6")]([SubResource("Resource_enxo3")])
+metadata/_custom_type_script = "uid://0bspk7aw0mp5"
