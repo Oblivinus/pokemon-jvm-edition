@@ -72,7 +72,7 @@ public class PokemonObject extends Node {
 
     public void newMoveSet(VariantArray<String> moves) {
        this.moves = moves;
-        //GD.print(this.moves.stream().toList());
+        GD.print(this.moves.stream().toList());
     }
 
     private int calculateStat(int base, int lvl) {
