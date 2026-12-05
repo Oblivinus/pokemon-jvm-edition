@@ -30,7 +30,7 @@ window/stretch/aspect="expand"
 
 [editor]
 
-script/search_in_file_extensions=PackedStringArray("gd", "gdshader", "java")
+script/search_in_file_extensions=PackedStringArray("gd", "gdshader", "java", "kt")
 
 [gui]
 

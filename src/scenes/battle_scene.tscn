@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7c14icgnuuj2"]
 
-[ext_resource type="Script" uid="uid://ql5u4nvbesha" path="res://src/main/java/pokemon/battle/BattleField.java" id="1_1j357"]
+[ext_resource type="Script" uid="uid://cau8nnq7js4wv" path="res://src/main/kotlin/pokemon/battle/BattleEngine.kt" id="1_1j357"]
 [ext_resource type="Script" uid="uid://dup4p884xe4ip" path="res://src/main/java/pokemon/battle/BattleControl.java" id="2_ikpsp"]
 [ext_resource type="Texture2D" uid="uid://cu1rdeib4v1xv" path="res://assets/battles/grass_battle_bg.png" id="3_1j357"]
 [ext_resource type="Texture2D" uid="uid://betxi3akpjer0" path="res://assets/battles/battle_ui.png" id="4_ikpsp"]
@@ -94,9 +94,9 @@ ProgressBar/styles/fill = SubResource("StyleBoxTexture_rdajx")
 texture = ExtResource("4_ikpsp")
 region_rect = Rect2(48, 11, 100, 29)
 
-[node name="BattleField" type="Node" unique_id=1893452939 node_paths=PackedStringArray("control")]
+[node name="Battle" type="Node" unique_id=1893452939 node_paths=PackedStringArray("battle_control")]
 script = ExtResource("1_1j357")
-control = NodePath("BattleControl")
+battle_control = NodePath("BattleControl")
 
 [node name="BattleControl" type="Control" parent="." unique_id=1144713757 node_paths=PackedStringArray("base_friendly_panel", "base_opponent_panel", "selection_arrow")]
 material = SubResource("ShaderMaterial_rdajx")

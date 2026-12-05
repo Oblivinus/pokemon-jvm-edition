@@ -4,7 +4,6 @@ import godot.annotation.Export;
 import godot.annotation.Script;
 import godot.api.Node;
 import godot.core.VariantArray;
-import godot.global.GD;
 import pokemon.PokemonObject;
 import pokemon.core.resource.TrainerPokemonRoster;
 
@@ -16,22 +15,25 @@ public class Trainer extends Node {
 
     @Export public VariantArray<TrainerPokemonRoster> rosters = new VariantArray<>(TrainerPokemonRoster.class);
 
+    public VariantArray<PokemonObject> activeRoster = new VariantArray<>(PokemonObject.class);
+
     public Trainer() {}
 
     @Override
     public void _ready() {
-        if (trainer == null) trainer = this;
+        initRoster();
     }
 
-    public PokemonObject[] initRoster() {
-        ArrayList<PokemonObject> result = new ArrayList<>();
+    public VariantArray<PokemonObject> initRoster() {
+        VariantArray<PokemonObject> result = new VariantArray<>(PokemonObject.class);
 
         for (TrainerPokemonRoster _roster : rosters) {
             PokemonObject pokemon = PokemonObject.create(_roster.pokeName, _roster.lvl, _roster.moves);
-            result.add(pokemon);
+            result.append(pokemon);
             addChild(pokemon);
         }
 
-        return result.toArray(new PokemonObject[0]);
+        activeRoster = result;
+        return activeRoster;
     }
 }
