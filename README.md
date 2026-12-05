@@ -1,2 +1,2 @@
-# pokemon-java-edition
+# pokemon-jvm-edition
 My attempt at recreating Pokemon game with godot and java/kotlin
