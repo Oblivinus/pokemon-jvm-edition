@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_io0xr"]
 script = ExtResource("3_05p8n")
-poke_name = "Bulbasaur"
+poke_name = "Charmender"
 lvl = 12
 moves = Array[String](["Amber", "Scratch"])
 metadata/_custom_type_script = "uid://dglq0dcbfs8ny"

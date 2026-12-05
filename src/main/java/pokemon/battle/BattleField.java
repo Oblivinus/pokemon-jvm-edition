@@ -34,7 +34,7 @@ public class BattleField extends Node {
     public void _ready() {
         setRoster(
                 GameManager.instance.playerTrainer.initRoster(),
-                new PokemonObject[] { PokemonObject.create("Charmender", 10) }
+                new PokemonObject[] { PokemonObject.create("Bulbasaur", 10) }
         );
     }
 

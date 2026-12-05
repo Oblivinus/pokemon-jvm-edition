@@ -9,9 +9,6 @@ import godot.core.Signal2;
 import godot.core.VariantArray;
 import godot.global.GD;
 
-import java.util.Arrays;
-import java.util.List;
-
 @Script
 public class PokemonObject extends Node {
     static final int baseExp = 12;
