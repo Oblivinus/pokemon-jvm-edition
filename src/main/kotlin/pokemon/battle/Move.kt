@@ -2,12 +2,12 @@ package pokemon.battle
 
 import godot.annotation.Script
 import godot.api.RefCounted
-import godot.core.Dictionary
 import godot.global.GD
-import pokemon.PokemonObject
 import pokemon.PokemonRes
 import pokemon.util.PokeUtil
 import pokemon.util.Storage
+import java.util.Locale
+import java.util.Locale.getDefault
 
 @Script
 class Move : RefCounted() {
@@ -15,17 +15,18 @@ class Move : RefCounted() {
     companion object {
         @JvmStatic
         fun create(moveName: String): Move {
+            val moveNameLower = moveName.lowercase()
             val move = Move()
-            val moveData = Storage.loadGetMove(moveName)
+            val moveData = Storage.loadGetMove(moveNameLower)
             if (moveData == null) {
                 GD.printErr("Move not found: $moveName, using default move")
                 return move
             }
 
 
-            move.name = moveData.get("name", "Scratch") as String
-            move.power = moveData.get("power", 40) as Int
-            move.accuracy = moveData.get("accuracy", 100) as Int
+            move.name = moveData.get("name", "NamelessMove") as String
+            move.power = (moveData.get("power", 40) as? Number)?.toInt() ?: 40
+            move.accuracy = (moveData.get("accuracy", 100) as? Number)?.toInt() ?: 100
 
             move.type = PokeUtil.parseEnum(moveData.get("type") as? String, PokemonRes.Type.NORMAL)
             move.category = PokeUtil.parseEnum(moveData.get("category") as? String, Category.PHYSICAL)

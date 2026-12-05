@@ -8,7 +8,7 @@
 script = ExtResource("3_05p8n")
 poke_name = "Charmender"
 lvl = 12
-moves = Array[String](["Amber", "Scratch"])
+moves = Array[String](["Ember", "Scratch"])
 metadata/_custom_type_script = "uid://dglq0dcbfs8ny"
 
 [node name="GameManagerGlobal" type="Node" unique_id=1321346306 node_paths=PackedStringArray("player_trainer")]

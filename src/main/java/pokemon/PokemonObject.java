@@ -8,6 +8,8 @@ import godot.api.Node;
 import godot.core.Signal2;
 import godot.core.VariantArray;
 import godot.global.GD;
+import org.jetbrains.annotations.NotNull;
+import pokemon.battle.Move;
 
 @Script
 public class PokemonObject extends Node {
@@ -20,13 +22,13 @@ public class PokemonObject extends Node {
     @Export public int hp = 0;
     @Export public int lvl = 1;
     @Export public int exp;
-    @Export public VariantArray<String> moves = new VariantArray<>(String.class);
+    public VariantArray<Move> moves = new VariantArray<>(Move.class);
 
     public String displayName = "";
     public int maxHp = 0;
     public int atk, def, spd;
 
-    public PokemonObject() {}
+    public PokemonObject() { moves.resize(4);}
 
     public PokemonObject init(PokemonRes pokeRes, int lvl) {
         this.res = pokeRes;
@@ -36,6 +38,14 @@ public class PokemonObject extends Node {
         recalculateStat();
         this.hp = this.maxHp;
         return this;
+    }
+
+    public static PokemonObject create(String name, int lvl, VariantArray<String> moves) {
+        PokemonObject result = create(name, lvl);
+        result.newMoveSet(moves);
+        result.printPokemonInfo();
+
+        return result;
     }
 
     public static PokemonObject create(String name, int lvl) {
@@ -67,9 +77,54 @@ public class PokemonObject extends Node {
         healthChange.emit(hp, value);
     }
 
-    public void newMoveSet(VariantArray<String> moves) {
-       this.moves = moves;
-        GD.print(this.moves.stream().toList());
+    public void newMoveSet(VariantArray<String> moveNames) {
+        moves.clear();
+        int iterCount = Math.min(moveNames.getSize(), 4);
+
+        for (int i = 0; i < iterCount; i++) {
+            String moveStr = moveNames.get(i);
+            Move thisMove = Move.create(moveStr);
+            moves.append(thisMove);
+        }
+
+        if (moves.getSize() <= 0) {
+            Move struggle = Move.create("struggle");
+            moves.append(struggle);
+        }
+    }
+
+    public void setMoveSet(int order, String moveName) {
+        order = Math.max(0, Math.min(order, 3));
+        Move moveObj = Move.create(moveName);
+
+        if (order < moves.size()) {
+            moves.set(order, moveObj);
+        } else {
+            moves.add(moveObj);
+        }
+
+        GD.print("%s move is created".formatted(moveObj.getName()));
+    }
+
+    public void forgetMoveSet(int order) {
+        order = Math.max(0, Math.min(order, 3));
+
+        if (order < moves.size()) {
+            moves.removeAt(order);
+        }
+
+        GD.print("a move is now forgotten");
+    }
+
+
+    public void printPokemonInfo() {
+        GD.print("--------------INFO------------------");
+        GD.print("name: %s".formatted(displayName));
+        for (Move move : moves) {
+            GD.print("Move : %s".formatted(move.getName()));
+            GD.print("  - %s".formatted(move.getType().toString() ) );
+        }
+        GD.print("--------------END------------------");
     }
 
     private int calculateStat(int base, int lvl) {

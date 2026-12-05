@@ -1,0 +1,25 @@
+{
+  "struggle": {
+    "name" : "Struggle",
+    "power": 10,
+    "accuracy": 100,
+    "type" : "normal",
+    "category": "physical"
+  },
+
+  "scratch" : {
+    "name" : "Scratch",
+    "power": 40,
+    "accuracy": 100,
+    "type" : "normal",
+    "category": "physical"
+  },
+
+  "ember": {
+    "name": "Ember",
+    "power": 40,
+    "accuracy": 100,
+    "type": "fire",
+    "category": "special"
+  }
+}

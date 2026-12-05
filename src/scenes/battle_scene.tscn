@@ -109,7 +109,7 @@ grow_vertical = 2
 script = ExtResource("2_ikpsp")
 base_friendly_panel = NodePath("Friendly")
 base_opponent_panel = NodePath("Opponent")
-selection_arrow = NodePath("Option/Arrow")
+selection_arrow = NodePath("MainDialog/Option/Arrow")
 arrow_valid_pos = Dictionary[String, Vector2]({
 "BAG": Vector2(52, 11),
 "FIGHT": Vector2(8, 11),
@@ -127,7 +127,15 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_1j357")
 
-[node name="Dialog" type="Panel" parent="BattleControl" unique_id=944055938]
+[node name="MainDialog" type="Control" parent="BattleControl" unique_id=1138214155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialog" type="Panel" parent="BattleControl/MainDialog" unique_id=944055938]
 z_index = 10
 layout_mode = 1
 anchors_preset = 12
@@ -139,7 +147,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_kvrig")
 
-[node name="Label" type="Label" parent="BattleControl/Dialog" unique_id=544430183]
+[node name="Label" type="Label" parent="BattleControl/MainDialog/Dialog" unique_id=544430183]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -157,7 +165,7 @@ LongestPokemonName do?
 "
 vertical_alignment = 1
 
-[node name="Option" type="Panel" parent="BattleControl" unique_id=219895492]
+[node name="Option" type="Panel" parent="BattleControl/MainDialog" unique_id=219895492]
 z_index = 10
 layout_mode = 1
 anchors_preset = 12
@@ -170,7 +178,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xky0s")
 
-[node name="Fight" type="Label" parent="BattleControl/Option" unique_id=1794144905]
+[node name="Fight" type="Label" parent="BattleControl/MainDialog/Option" unique_id=1794144905]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 12.0
@@ -180,7 +188,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 text = "FIGHT"
 
-[node name="Pokemon" type="Label" parent="BattleControl/Option" unique_id=1029539983]
+[node name="Pokemon" type="Label" parent="BattleControl/MainDialog/Option" unique_id=1029539983]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 30.0
@@ -190,7 +198,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 text = "POKeMON"
 
-[node name="Bag" type="Label" parent="BattleControl/Option" unique_id=255193595]
+[node name="Bag" type="Label" parent="BattleControl/MainDialog/Option" unique_id=255193595]
 layout_mode = 0
 offset_left = 59.0
 offset_top = 12.0
@@ -200,7 +208,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 text = "BAG"
 
-[node name="Run" type="Label" parent="BattleControl/Option" unique_id=1851717280]
+[node name="Run" type="Label" parent="BattleControl/MainDialog/Option" unique_id=1851717280]
 layout_mode = 0
 offset_left = 59.0
 offset_top = 30.0
@@ -210,13 +218,162 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 text = "RUN"
 
-[node name="Arrow" type="Panel" parent="BattleControl/Option" unique_id=655501858]
+[node name="Arrow" type="Panel" parent="BattleControl/MainDialog/Option" unique_id=655501858]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 11.0
 offset_right = 14.0
 offset_bottom = 21.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_ke6u1")
+
+[node name="FightDialog" type="Control" parent="BattleControl" unique_id=579160163]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialog" type="Panel" parent="BattleControl/FightDialog" unique_id=517591727]
+z_index = 10
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_right = -88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xky0s")
+
+[node name="Arrow" type="Panel" parent="BattleControl/FightDialog/Dialog" unique_id=16967762]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 15.0
+offset_bottom = 19.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ke6u1")
+
+[node name="Move1" type="Label" parent="BattleControl/FightDialog/Dialog" unique_id=920459371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 9.0
+offset_right = -71.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_doawy")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Nameless Move"
+vertical_alignment = 1
+
+[node name="Move3" type="Label" parent="BattleControl/FightDialog/Dialog" unique_id=1792755974]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 26.0
+offset_right = -71.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_doawy")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Nameless Move"
+vertical_alignment = 1
+
+[node name="Move2" type="Label" parent="BattleControl/FightDialog/Dialog" unique_id=129630805]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 84.0
+offset_top = 9.0
+offset_right = -1.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_doawy")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Nameless Move"
+vertical_alignment = 1
+
+[node name="Move4" type="Label" parent="BattleControl/FightDialog/Dialog" unique_id=712689107]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 84.0
+offset_top = 26.0
+offset_right = -1.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_doawy")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Nameless Move"
+vertical_alignment = 1
+
+[node name="Info" type="Panel" parent="BattleControl/FightDialog" unique_id=529646705]
+z_index = 10
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 152.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xky0s")
+
+[node name="MainInfo" type="Control" parent="BattleControl/FightDialog/Info" unique_id=584138047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pp" type="Label" parent="BattleControl/FightDialog/Info/MainInfo" unique_id=237780914]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 32.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 9
+text = "pp"
+
+[node name="PpValue" type="Label" parent="BattleControl/FightDialog/Info/MainInfo" unique_id=1684521866]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 13.0
+offset_right = 78.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "99/99"
+
+[node name="Type" type="Label" parent="BattleControl/FightDialog/Info/MainInfo" unique_id=556048006]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 29.0
+offset_right = 62.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Type/Normal"
 
 [node name="Friendly" type="Panel" parent="BattleControl" unique_id=1781873615]
 z_index = 3

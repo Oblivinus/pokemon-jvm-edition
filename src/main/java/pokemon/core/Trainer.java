@@ -27,8 +27,7 @@ public class Trainer extends Node {
         ArrayList<PokemonObject> result = new ArrayList<>();
 
         for (TrainerPokemonRoster _roster : rosters) {
-            PokemonObject pokemon = PokemonObject.create(_roster.pokeName, _roster.lvl);
-            pokemon.newMoveSet(_roster.moves);
+            PokemonObject pokemon = PokemonObject.create(_roster.pokeName, _roster.lvl, _roster.moves);
             result.add(pokemon);
             addChild(pokemon);
         }
