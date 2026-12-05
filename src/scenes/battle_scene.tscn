@@ -98,7 +98,7 @@ region_rect = Rect2(48, 11, 100, 29)
 script = ExtResource("1_1j357")
 battle_control = NodePath("BattleControl")
 
-[node name="BattleControl" type="Control" parent="." unique_id=1144713757 node_paths=PackedStringArray("base_friendly_panel", "base_opponent_panel", "selection_arrow")]
+[node name="BattleControl" type="Control" parent="." unique_id=1144713757 node_paths=PackedStringArray("battle_engine", "base_friendly_panel", "base_opponent_panel", "selection_arrow")]
 material = SubResource("ShaderMaterial_rdajx")
 layout_mode = 3
 anchors_preset = 15
@@ -107,6 +107,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_ikpsp")
+battle_engine = NodePath("..")
 base_friendly_panel = NodePath("Friendly")
 base_opponent_panel = NodePath("Opponent")
 selection_arrow = NodePath("MainDialog/Option/Arrow")
@@ -152,8 +153,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 12.0
+offset_left = 14.0
+offset_top = 7.0
 offset_right = -100.0
 offset_bottom = -7.0
 grow_horizontal = 2
@@ -393,7 +394,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -55.0
 offset_top = -1.5
-offset_right = -7.8206177
+offset_right = -8.0
 offset_bottom = 1.5
 grow_horizontal = 0
 grow_vertical = 2
