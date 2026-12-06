@@ -255,6 +255,7 @@ offset_left = 9.0
 offset_top = 9.0
 offset_right = 15.0
 offset_bottom = 19.0
+pivot_offset_ratio = Vector2(1, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxTexture_ke6u1")
 
 [node name="Move1" type="Label" parent="BattleControl/FightDialog/Dialog" unique_id=920459371]
@@ -268,6 +269,7 @@ offset_right = -71.0
 offset_bottom = -31.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
 theme = ExtResource("5_doawy")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
@@ -285,6 +287,7 @@ offset_right = -71.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
 theme = ExtResource("5_doawy")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
@@ -302,10 +305,11 @@ offset_right = -1.0
 offset_bottom = -31.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
 theme = ExtResource("5_doawy")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
-text = "Nameless Move"
+text = "Scratch"
 vertical_alignment = 1
 
 [node name="Move4" type="Label" parent="BattleControl/FightDialog/Dialog" unique_id=712689107]
@@ -319,6 +323,7 @@ offset_right = -1.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
 theme = ExtResource("5_doawy")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
@@ -338,15 +343,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_xky0s")
 
-[node name="MainInfo" type="Control" parent="BattleControl/FightDialog/Info" unique_id=584138047]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Pp" type="Label" parent="BattleControl/FightDialog/Info/MainInfo" unique_id=237780914]
+[node name="Pp" type="Label" parent="BattleControl/FightDialog/Info" unique_id=237780914]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 11.0
@@ -356,7 +353,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 9
 text = "pp"
 
-[node name="PpValue" type="Label" parent="BattleControl/FightDialog/Info/MainInfo" unique_id=1684521866]
+[node name="PpValue" type="Label" parent="BattleControl/FightDialog/Info" unique_id=1684521866]
 layout_mode = 0
 offset_left = 53.0
 offset_top = 13.0
@@ -366,7 +363,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 text = "99/99"
 
-[node name="Type" type="Label" parent="BattleControl/FightDialog/Info/MainInfo" unique_id=556048006]
+[node name="Type" type="Label" parent="BattleControl/FightDialog/Info" unique_id=556048006]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 29.0

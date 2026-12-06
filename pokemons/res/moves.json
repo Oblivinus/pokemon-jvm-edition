@@ -4,7 +4,8 @@
     "power": 10,
     "accuracy": 100,
     "type" : "normal",
-    "category": "physical"
+    "category": "physical",
+    "pp": 99
   },
 
   "scratch" : {
@@ -12,7 +13,8 @@
     "power": 40,
     "accuracy": 100,
     "type" : "normal",
-    "category": "physical"
+    "category": "physical",
+    "pp": 25
   },
 
   "ember": {
@@ -20,6 +22,7 @@
     "power": 40,
     "accuracy": 100,
     "type": "fire",
-    "category": "special"
+    "category": "special",
+    "pp": 15
   }
 }

@@ -5,10 +5,10 @@ import godot.annotation.Export;
 import godot.annotation.Register;
 import godot.annotation.Script;
 import godot.api.Node;
+import godot.core.Signal0;
 import godot.core.Signal2;
 import godot.core.VariantArray;
 import godot.global.GD;
-import org.jetbrains.annotations.NotNull;
 import pokemon.battle.Move;
 
 @Script
@@ -16,7 +16,9 @@ public class PokemonObject extends Node {
     static final int baseExp = 12;
 
     @Emit(parameters = {"currentHp", "value"})
-    public final Signal2<Integer, Integer> healthChange = Signal2.create(this, "hpChanged");
+    public final Signal2<Integer, Integer> hpChange = Signal2.create(this, "hpChange");
+    @Emit()
+    public final Signal0 fainted = Signal0.create(this, "fainted");
 
     @Export public PokemonRes res;
     @Export public int hp = 0;
@@ -43,7 +45,7 @@ public class PokemonObject extends Node {
     public static PokemonObject create(String name, int lvl, VariantArray<String> moves) {
         PokemonObject result = create(name, lvl);
         result.newMoveSet(moves);
-        result.printPokemonInfo();
+        //result.printPokemonInfo();
 
         return result;
     }
@@ -70,11 +72,13 @@ public class PokemonObject extends Node {
     }
 
     public void changeHp(int value) {
+        int oldHp = hp;
         value = (int) GD.clamp(value, 0, maxHp);
         hp = value;
         hp = (int) GD.clamp(hp, 0, maxHp);
 
-        healthChange.emit(hp, value);
+        hpChange.emit(hp, hp - oldHp);
+        if (hp <= 0) fainted.emit();
     }
 
     public void newMoveSet(VariantArray<String> moveNames) {
@@ -85,11 +89,6 @@ public class PokemonObject extends Node {
             String moveStr = moveNames.get(i);
             Move thisMove = Move.create(moveStr);
             moves.append(thisMove);
-        }
-
-        if (moves.getSize() <= 0) {
-            Move struggle = Move.create("struggle");
-            moves.append(struggle);
         }
     }
 
@@ -104,6 +103,16 @@ public class PokemonObject extends Node {
         }
 
         GD.print("%s move is created".formatted(moveObj.getName()));
+    }
+
+    public boolean canFight() {
+        boolean hasPp = true;
+        int totalPp = 0;
+        for (Move move: moves) {
+            totalPp += move.getPp();
+        }
+
+        return !moves.isEmpty() && totalPp > 0;
     }
 
     public void forgetMoveSet(int order) {

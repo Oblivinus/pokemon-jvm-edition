@@ -1,6 +1,5 @@
 package pokemon.battle
 
-import godot.annotation.Emit
 import godot.annotation.Export
 import godot.annotation.Script
 import godot.api.Node
@@ -40,6 +39,23 @@ class BattleEngine : Node() {
 		)
 	}
 
+	fun friendlyFight(move: Move?) {
+		var thisMove: Move? = move
+		if (move == null) {
+			thisMove = Move.create("Struggle")
+			GD.print("${friendlyPokemon?.displayName} has no move left.")
+		}
+
+		assert(thisMove != null && friendlyPokemon != null && opponentPokemon  != null)
+
+		move?.use()
+		val dmg: Int = calculateDmg(thisMove, friendlyPokemon, opponentPokemon)
+		GD.print("${friendlyPokemon?.displayName} used ${thisMove?.name}!")
+		GD.print("${opponentPokemon?.displayName} Hp: ${opponentPokemon?.hp}/${opponentPokemon?.maxHp}")
+
+		opponentPokemon?.hurt(dmg)
+	}
+
 	fun setRoster(fRoster: VariantArray<PokemonObject>, eRoster: VariantArray<PokemonObject>) {
 		if (fRoster.isEmpty() || eRoster.isEmpty()) {
 			GD.pushError("Roster not valid, must have more than 0 pokemon")
@@ -57,5 +73,16 @@ class BattleEngine : Node() {
 
 	fun updateVisual() {
 		battleControl?.updateVisual(friendlyPokemon, opponentPokemon)
+	}
+
+	fun calculateDmg(move: Move?, attacker: PokemonObject?, defender: PokemonObject?): Int {
+		val lvlFactor = ( (2 * (attacker?.lvl ?: 1)) / 5 ) + 5
+		val step2 = lvlFactor * (move?.power ?: 10)
+		val step3 = step2 * (attacker?.atk ?: 10)
+		val step4 = step3/ (defender?.def ?: 10)
+		val step5 = step4/50
+		val step6 = step5 + 2
+
+		return step6
 	}
 }

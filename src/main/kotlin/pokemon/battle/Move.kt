@@ -27,6 +27,8 @@ class Move : RefCounted() {
             move.name = moveData.get("name", "NamelessMove") as String
             move.power = (moveData.get("power", 40) as? Number)?.toInt() ?: 40
             move.accuracy = (moveData.get("accuracy", 100) as? Number)?.toInt() ?: 100
+            move.maxPp = (moveData.get("pp", 10) as? Number)?.toInt() ?: 10
+            move.pp = move.maxPp
 
             move.type = PokeUtil.parseEnum(moveData.get("type") as? String, PokemonRes.Type.NORMAL)
             move.category = PokeUtil.parseEnum(moveData.get("category") as? String, Category.PHYSICAL)
@@ -42,4 +44,10 @@ class Move : RefCounted() {
     var power: Int = 40
     var accuracy: Int = 100
     var category: Category = Category.PHYSICAL
+    var maxPp: Int = 10
+    var pp: Int = maxPp
+
+    fun use() {
+        pp -= 1
+    }
 }
